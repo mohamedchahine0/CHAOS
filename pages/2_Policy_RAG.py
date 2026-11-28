@@ -1,4 +1,3 @@
-import os
 import streamlit as st
 from rag.answer import answer_question
 from evaluation.evaluate import evaluate
@@ -7,11 +6,13 @@ st.title("Assistant contractuel • RAG")
 st.caption("Contrat fictif uniquement. La recherche hybride récupère les clauses; le moteur financier reste déterministe.")
 st.info("Mode par défaut : BM25 + TF-IDF caractères. Embeddings denses facultatifs avec modèle local.")
 q=st.text_input("Question","Quels médicaments sont couverts à 80 % ?")
-generate=st.checkbox("Génération Gemini (optionnelle, question fictive envoyée à Gemini)",disabled=not bool(os.environ.get("GEMINI_API_KEY")))
+generate=st.checkbox("Génération locale Qwen2.5 via Ollama")
 if st.button("Rechercher"):
     try:
         answer,evidence,mode=answer_question(q,"POL-DEMO-01",generate)
         st.caption(mode)
+        if mode=="extractive_fallback":
+            st.warning("Qwen2.5 indisponible ou réponse non conforme : clauses exactes affichées.")
         if mode=="generated_unverified":
             st.warning("Réponse générée non vérifiée : comparer aux citations exactes ci-dessous.")
         st.write(answer)

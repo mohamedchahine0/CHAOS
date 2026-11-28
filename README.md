@@ -14,7 +14,7 @@ Open the main dashboard, PDF Intake and Policy RAG pages. On PDF Intake, choose 
 ## Architecture
 PDF text extraction with page evidence → schema Claim → duplicate detection (batch + optional SQLite registry) → supervisor → deterministic verification and integer reimbursement → conditional contract retrieval → independent arithmetic/quote critic → review queue, exception groups and export.
 
-Retrieval defaults to BM25 + character TF-IDF vectors with reciprocal rank fusion. Optional dense embeddings: install requirements-ai.txt, set MEDIFLOW_EMBEDDINGS=1 and MEDIFLOW_EMBEDDING_MODEL to a local multilingual E5 model folder. Optional Gemini answer generation: install requirements-ai.txt, set GEMINI_API_KEY locally, opt in on the RAG page. Never publish keys. Generated answers are not verified and never authorize money. No LLM required for demo.
+Retrieval defaults to BM25 + character TF-IDF vectors with reciprocal rank fusion. Optional dense embeddings: install requirements-ai.txt, set MEDIFLOW_EMBEDDINGS=1 and MEDIFLOW_EMBEDDING_MODEL to a local multilingual E5 model folder. Optional local Qwen2.5 answer generation: install Ollama, pull qwen2.5:3b, opt in on the RAG page. See QWEN.md. No API key required. Generated answers are not verified and never authorize money. No LLM required for demo.
 
 ## Evaluation
 Run pytest and the two benchmarks. The retrieval benchmark includes 20 hand-written development questions over four clauses. Report actual recall@k, precision@k, F1, MRR, latency. Decision benchmark: eight labeled scenarios and 1,000 synthetic claims. These are not independent production validation or measured staff savings.

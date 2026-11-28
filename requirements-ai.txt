@@ -1,5 +1,4 @@
 -r requirements.txt
-google-genai
 sentence-transformers
 neo4j
 plotly

@@ -13,3 +13,6 @@ npm.cmd run dev
 Open http://localhost:3000. API docs: http://127.0.0.1:8000/docs.
 Tests: from repository root run python -m pytest -q; from frontend run npm.cmd run build.
 Next.js rewrites /api requests to FastAPI (MEDIFLOW_API_URL server environment variable defaults to http://127.0.0.1:8000). For online deployment host Python API separately and configure this variable before building the frontend. Never expose the demo to real health data; authentication and production controls are not implemented. Streamlit remains a fallback. No measured speed improvement is claimed. Human review stays local to the browser session.
+
+## Local LLM
+See QWEN.md for Qwen2.5 via Ollama. Generation is optional; citations are validated against retrieval, not semantic entailment. Local Ollama cannot be reached by a remotely hosted FastAPI instance unless separately deployed or securely networked.
