@@ -6,3 +6,6 @@ __pycache__/
 *.sqlite3
 *.db
 data/demo_pdfs/
+node_modules/
+.next/
+.env.local

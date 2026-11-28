@@ -1,0 +1,15 @@
+# MediFlow AI — Next.js + FastAPI
+Run from repository root, in two PowerShell terminals:
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-api.txt
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+Second terminal (Node.js 20.9+ required; current LTS recommended):
+```powershell
+cd frontend
+npm.cmd install
+npm.cmd run dev
+```
+Open http://localhost:3000. API docs: http://127.0.0.1:8000/docs.
+Tests: from repository root run python -m pytest -q; from frontend run npm.cmd run build.
+Next.js rewrites /api requests to FastAPI (MEDIFLOW_API_URL server environment variable defaults to http://127.0.0.1:8000). For online deployment host Python API separately and configure this variable before building the frontend. Never expose the demo to real health data; authentication and production controls are not implemented. Streamlit remains a fallback. No measured speed improvement is claimed. Human review stays local to the browser session.
