@@ -1,0 +1,4 @@
+[
+  {"claim_id":"CLM-001","member_id":"SYN-01","policy_id":"POL-DEMO-01","service_date":"2026-11-25","invoice_id":"INV-001","provider_id":"PH-DEMO-01","document_types":["invoice","prescription"],"invoice_items":[{"code":"MED-A","quantity":1,"amount_millimes":120000},{"code":"MED-X","quantity":1,"amount_millimes":30000}],"prescription_codes":["MED-A","MED-X"]},
+  {"claim_id":"CLM-002","member_id":"SYN-02","policy_id":"POL-DEMO-01","service_date":"2026-11-25","invoice_id":"INV-002","provider_id":"PH-DEMO-01","document_types":["invoice"],"invoice_items":[{"code":"MED-A","quantity":1,"amount_millimes":50000}],"prescription_codes":[]}
+]

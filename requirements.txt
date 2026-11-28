@@ -1,0 +1,8 @@
+streamlit
+pydantic
+pypdf
+numpy
+rank-bm25
+scikit-learn
+pytest
+python-dotenv
