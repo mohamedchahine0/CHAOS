@@ -36,7 +36,17 @@ def dense_model():
         raise ValueError("MEDIFLOW_EMBEDDING_MODEL must point to a local model")
     return SentenceTransformer(model_path,local_files_only=True)
 
-def retrieve(question: str, policy_id: str, k: int=5) -> list[Evidence]:
+def vector_mode():
+    return "dense_e5" if os.environ.get("MEDIFLOW_EMBEDDINGS")=="1" else "tfidf_char"
+
+@lru_cache(maxsize=1)
+def dense_passages():
+    _,clauses,_,_,_=load_index()
+    return dense_model().encode(["passage: "+c["text"] for c in clauses],normalize_embeddings=True)
+
+def retrieve(question: str, policy_id: str, k: int=5, method: str="hybrid") -> list[Evidence]:
+    if method not in {"bm25","vector","hybrid"}:
+        raise ValueError("Unknown retrieval method")
     if not question.strip() or k<=0:
         return []
     policy,clauses,texts,v,matrix=load_index()
@@ -54,14 +64,16 @@ def retrieve(question: str, policy_id: str, k: int=5) -> list[Evidence]:
             f=counts[word]
             score+=idf*f*2.5/(f+1.5*(0.25+0.75*len(d)/avg))
         scores.append(score)
-    if os.environ.get("MEDIFLOW_EMBEDDINGS")=="1":
-        model=dense_model()
-        emb=model.encode(["query: "+question]+["passage: "+c["text"] for c in clauses],normalize_embeddings=True)
-        vectors=[float(x) for x in emb[1:]@emb[0]]
+    if method=="bm25":
+        order=sorted(range(len(clauses)),key=lambda i:(-scores[i],i))
+        return [Evidence("policy_demo.json",None,clauses[i]["text"],clauses[i]["id"]) for i in order[:k]]
+    if vector_mode()=="dense_e5":
+        query=dense_model().encode(["query: "+question],normalize_embeddings=True)[0]
+        vectors=[float(x) for x in dense_passages()@query]
     else:
         vectors=(matrix@v.transform([normalize(question)]).T).toarray().ravel().tolist()
     def rank(values):
         return {i:r for r,i in enumerate(sorted(range(len(values)),key=lambda i:(-values[i],i)),1)}
     lexical,vector=rank(scores),rank(vectors)
-    order=sorted(range(len(clauses)),key=lambda i:-(1/(60+lexical[i])+1/(60+vector[i])))
+    order=sorted(range(len(clauses)),key=lambda i:vector[i] if method=="vector" else -(1/(60+lexical[i])+1/(60+vector[i])))
     return [Evidence("policy_demo.json",None,clauses[i]["text"],clauses[i]["id"]) for i in order[:k]]

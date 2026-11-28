@@ -3,120 +3,140 @@
     "question": "Quand le contrat est-il valable ?",
     "relevant": [
       "C01"
-    ]
+    ],
+    "reference": "Du 1 janvier au 31 décembre 2026 inclus."
   },
   {
     "question": "Quelle est la période de couverture 2026 ?",
     "relevant": [
       "C01"
-    ]
+    ],
+    "reference": "Du 1 janvier au 31 décembre 2026 inclus."
   },
   {
     "question": "Le contrat commence le 1 janvier ?",
     "relevant": [
       "C01"
-    ]
+    ],
+    "reference": "Oui, le contrat commence le 1 janvier 2026."
   },
   {
     "question": "Le 31 décembre est-il inclus ?",
     "relevant": [
       "C01"
-    ]
+    ],
+    "reference": "Oui, le 31 décembre 2026 est inclus."
   },
   {
     "question": "Quelle date marque la fin du contrat ?",
     "relevant": [
       "C01"
-    ]
+    ],
+    "reference": "Le 31 décembre 2026 inclus."
   },
   {
     "question": "Quels documents sont obligatoires ?",
     "relevant": [
       "C02"
-    ]
+    ],
+    "reference": "La facture et l’ordonnance sont obligatoires."
   },
   {
     "question": "Une ordonnance est-elle nécessaire ?",
     "relevant": [
       "C02"
-    ]
+    ],
+    "reference": "Oui, une ordonnance est obligatoire pour les médicaments."
   },
   {
     "question": "Faut-il la facture pour les médicaments ?",
     "relevant": [
       "C02"
-    ]
+    ],
+    "reference": "Oui, la facture est obligatoire pour les médicaments."
   },
   {
     "question": "Quelles pièces fournir pour un dossier ?",
     "relevant": [
       "C02"
-    ]
+    ],
+    "reference": "La facture et l’ordonnance."
   },
   {
     "question": "Facture et ordonnance sont-elles requises ?",
     "relevant": [
       "C02"
-    ]
+    ],
+    "reference": "Oui, la facture et l’ordonnance sont requises."
   },
   {
     "question": "Quel est le taux de remboursement ?",
     "relevant": [
       "C03"
-    ]
+    ],
+    "reference": "80 % des dépenses admissibles pour MED-A et MED-B, dans la limite du plafond restant."
   },
   {
     "question": "MED-X est-il exclu ?",
     "relevant": [
       "C03"
-    ]
+    ],
+    "reference": "Oui, MED-X est exclu."
   },
   {
     "question": "MED-A et MED-B sont-ils couverts ?",
     "relevant": [
       "C03"
-    ]
+    ],
+    "reference": "Oui, MED-A et MED-B sont couverts à 80 % des dépenses admissibles."
   },
   {
     "question": "Quel pourcentage des dépenses admissibles ?",
     "relevant": [
       "C03"
-    ]
+    ],
+    "reference": "80 % des dépenses admissibles, dans la limite du plafond restant."
   },
   {
     "question": "Quels médicaments sont couverts à 80 % ?",
     "relevant": [
       "C03"
-    ]
+    ],
+    "reference": "MED-A et MED-B sont couverts à 80 %."
   },
   {
     "question": "Quel est le plafond annuel ?",
     "relevant": [
       "C04"
-    ]
+    ],
+    "reference": "500 TND par assuré et par an."
   },
   {
     "question": "Le plafond est-il de 500 TND par assuré ?",
     "relevant": [
       "C04"
-    ]
+    ],
+    "reference": "Oui, le plafond annuel est de 500 TND par assuré."
   },
   {
     "question": "Faut-il déduire les remboursements déjà validés ?",
     "relevant": [
       "C04"
-    ]
+    ],
+    "reference": "Oui, les remboursements déjà validés doivent être déduits."
   },
   {
     "question": "Comment tenir compte des remboursements antérieurs ?",
     "relevant": [
       "C04"
-    ]
+    ],
+    "reference": "Les remboursements déjà validés sont déduits du plafond annuel."
   },
   {
     "question": "Quelle limite annuelle de remboursement par assuré ?",
     "relevant": [
       "C04"
-    ]
+    ],
+    "reference": "500 TND par assuré et par an."
   }
 ]

@@ -85,3 +85,15 @@ def rag(body:Query):
 @app.get("/benchmark")
 def benchmark():
     return {"decision":run_benchmark(),"retrieval":evaluate(2)}
+
+from agents.mixed_benchmark import run_mixed
+from evaluation.advanced import compare_retrievers, evaluate_generation
+
+@app.get("/benchmark/advanced")
+def advanced_benchmark():
+    return {"mixed":run_mixed(),"retrievers":compare_retrievers()}
+
+@app.post("/benchmark/generation")
+def generation_benchmark():
+    # Bounded interactive preview. Full 20-case run is available through the CLI.
+    return evaluate_generation(limit=1)

@@ -16,3 +16,6 @@ Next.js rewrites /api requests to FastAPI (MEDIFLOW_API_URL server environment v
 
 ## Local LLM
 See QWEN.md for Qwen2.5 via Ollama. Generation is optional; citations are validated against retrieval, not semantic entailment. Local Ollama cannot be reached by a remotely hosted FastAPI instance unless separately deployed or securely networked.
+
+## Advanced evaluation
+See FINAL_VALIDATION.md. The Performances page adds live mixed workload and retriever comparisons, plus Qwen preview and full CLI report import.
