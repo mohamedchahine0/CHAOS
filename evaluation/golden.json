@@ -1,0 +1,122 @@
+[
+  {
+    "question": "Quand le contrat est-il valable ?",
+    "relevant": [
+      "C01"
+    ]
+  },
+  {
+    "question": "Quelle est la période de couverture 2026 ?",
+    "relevant": [
+      "C01"
+    ]
+  },
+  {
+    "question": "Le contrat commence le 1 janvier ?",
+    "relevant": [
+      "C01"
+    ]
+  },
+  {
+    "question": "Le 31 décembre est-il inclus ?",
+    "relevant": [
+      "C01"
+    ]
+  },
+  {
+    "question": "Quelle date marque la fin du contrat ?",
+    "relevant": [
+      "C01"
+    ]
+  },
+  {
+    "question": "Quels documents sont obligatoires ?",
+    "relevant": [
+      "C02"
+    ]
+  },
+  {
+    "question": "Une ordonnance est-elle nécessaire ?",
+    "relevant": [
+      "C02"
+    ]
+  },
+  {
+    "question": "Faut-il la facture pour les médicaments ?",
+    "relevant": [
+      "C02"
+    ]
+  },
+  {
+    "question": "Quelles pièces fournir pour un dossier ?",
+    "relevant": [
+      "C02"
+    ]
+  },
+  {
+    "question": "Facture et ordonnance sont-elles requises ?",
+    "relevant": [
+      "C02"
+    ]
+  },
+  {
+    "question": "Quel est le taux de remboursement ?",
+    "relevant": [
+      "C03"
+    ]
+  },
+  {
+    "question": "MED-X est-il exclu ?",
+    "relevant": [
+      "C03"
+    ]
+  },
+  {
+    "question": "MED-A et MED-B sont-ils couverts ?",
+    "relevant": [
+      "C03"
+    ]
+  },
+  {
+    "question": "Quel pourcentage des dépenses admissibles ?",
+    "relevant": [
+      "C03"
+    ]
+  },
+  {
+    "question": "Quels médicaments sont couverts à 80 % ?",
+    "relevant": [
+      "C03"
+    ]
+  },
+  {
+    "question": "Quel est le plafond annuel ?",
+    "relevant": [
+      "C04"
+    ]
+  },
+  {
+    "question": "Le plafond est-il de 500 TND par assuré ?",
+    "relevant": [
+      "C04"
+    ]
+  },
+  {
+    "question": "Faut-il déduire les remboursements déjà validés ?",
+    "relevant": [
+      "C04"
+    ]
+  },
+  {
+    "question": "Comment tenir compte des remboursements antérieurs ?",
+    "relevant": [
+      "C04"
+    ]
+  },
+  {
+    "question": "Quelle limite annuelle de remboursement par assuré ?",
+    "relevant": [
+      "C04"
+    ]
+  }
+]
