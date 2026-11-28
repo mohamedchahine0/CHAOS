@@ -1,0 +1,17 @@
+[
+  {
+    "id": "CLAIM-WORKFLOW-DEMO-001",
+    "title": "Demo workflow: claim identifiers",
+    "text": "In the ClaimCheck Health prototype, each claim is associated with id_patient, id_claim and id_disease. These identifiers are used to link the sample claim to the corresponding fictional patient, claim and disease records."
+  },
+  {
+    "id": "CLAIM-WORKFLOW-DEMO-002",
+    "title": "Demo workflow: supporting document checklist",
+    "text": "For this invented demonstration workflow, a sample claim packet may contain a claim form, an invoice and a prescription document. The application can retrieve this checklist to help an employee inspect whether the sample packet contains the expected document types. This is not a real-world universal insurance requirement."
+  },
+  {
+    "id": "CLAIM-WORKFLOW-DEMO-003",
+    "title": "Demo workflow: employee review",
+    "text": "The AI prepares an explanation and displays the retrieved supporting passages. The employee reviews the original documents, checks the relevant contract and reference data, and makes the decision. The prototype must not automatically approve or reject a claim."
+  }
+]

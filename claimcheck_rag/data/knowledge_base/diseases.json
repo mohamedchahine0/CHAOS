@@ -1,0 +1,12 @@
+[
+  {
+    "id": "DISEASE-DEMO-101",
+    "title": "Fictional condition record: Demo Condition A",
+    "text": "Demo Condition A is an invented label used only to test matching between id_disease and a fictional reference table. It has no clinical meaning and must not be used for diagnosis, treatment or medical decisions."
+  },
+  {
+    "id": "DISEASE-DEMO-202",
+    "title": "Fictional condition record: Demo Condition B",
+    "text": "Demo Condition B is an invented label used only to test retrieval and claim-document workflows. It is not a real disease reference and carries no medical guidance."
+  }
+]

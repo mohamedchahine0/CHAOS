@@ -1,0 +1,12 @@
+[
+  {
+    "id": "MED-DEMO-001",
+    "title": "Fictional medicine catalogue item: Example Tablet A",
+    "text": "Example Tablet A is an invented catalogue item. Its demonstration unit price is 8 demo credits. The item, price and currency are fictional and are included only to test retrieval of medicine catalogue records. Do not interpret this as a real medicine or price."
+  },
+  {
+    "id": "MED-DEMO-002",
+    "title": "Fictional medicine catalogue item: Example Syrup B",
+    "text": "Example Syrup B is an invented catalogue item. Its demonstration unit price is 14 demo credits. This is not a real medicine, price or prescribing recommendation."
+  }
+]

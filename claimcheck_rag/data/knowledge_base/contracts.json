@@ -1,0 +1,12 @@
+[
+  {
+    "id": "CONTRACT-DEMO-001",
+    "title": "Demo contract: fictional outpatient benefit",
+    "text": "For this software demonstration only, the fictional Silver Example Plan describes a sample outpatient benefit. The invented example reimbursement ceiling is 120 demo credits per claim. The ceiling is illustrative and is not a real insurance rule. The employee must verify the applicable contract version and original supporting documents."
+  },
+  {
+    "id": "CONTRACT-DEMO-002",
+    "title": "Demo contract: fictional exclusions and review",
+    "text": "This invented contract example says that incomplete or unreadable supporting documents should be sent for manual review. This statement is a demonstration workflow rule, not a real policy. A retrieved passage is not proof of coverage and must not be used by itself to approve or reject a claim."
+  }
+]
