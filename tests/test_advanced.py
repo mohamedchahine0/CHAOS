@@ -33,3 +33,9 @@ def test_guardrail_rejections_do_not_stop_benchmark(monkeypatch):
     monkeypatch.setattr(adv,"answer_question",lambda *args:("Clause exacte",[],"extractive_guardrail"))
     r=evaluate_generation(20)
     assert r["attempted"]==20 and r["guardrail_rejections"]==20 and r["generated"]==0
+
+def test_selected_not_counted_as_generation(monkeypatch):
+    monkeypatch.setattr(adv,"answer_question",lambda *args:("Clause exacte\nSources : [C01]",[],"selected_grounded"))
+    r=evaluate_generation(1)
+    assert r["selected"]==1 and r["generated"]==0 and r["fallbacks"]==0
+    assert r["selection_citation_recall"]==1 and r["bleu4"] is None
