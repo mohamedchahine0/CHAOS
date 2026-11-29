@@ -45,15 +45,16 @@ def recognize(data, filename, language="eng"):
 
 def suggestions(text):
     """Conservative hints only for labeled demo documents; never infer unknown drugs or money."""
-    patterns={"member_id":r"(?:Assure|Assuré|MEMBER_ID)\s*:\s*(SYN-[A-Z0-9-]+)",
+    patterns={"claim_id":r"(?:Dossier|CLAIM_ID)\s*:\s*(CLM-[A-Z0-9-]+)",
+              "member_id":r"(?:Assure|Assuré|MEMBER_ID)\s*:\s*(SYN-[A-Z0-9-]+)",
               "policy_id":r"(?:Contrat|POLICY_ID)\s*:\s*(POL-[A-Z0-9-]+)",
               "service_date":r"(?:Date|SERVICE_DATE)\s*:\s*(\d{4}-\d{2}-\d{2})",
               "invoice_id":r"(?:Facture|INVOICE_ID)\s*:\s*(INV-[A-Z0-9-]+)",
               "provider_id":r"(?:Pharmacie|PROVIDER_ID)\s*:\s*(PH-[A-Z0-9-]+)"}
     out={}
     for key,pattern in patterns.items():
-        match=re.search(pattern,text,re.I)
-        if match: out[key]=match.group(1).upper()
+        matches={m.upper() for m in re.findall(pattern,text,re.I)}
+        if len(matches)==1: out[key]=matches.pop()
     return out
 
 def sample(kind):
@@ -73,3 +74,12 @@ def sample(kind):
     lines+=["Facture: INV-003","Pharmacie: PH-DEMO-01","MED-A    1    120.000 TND","MED-X    1     30.000 TND","Total: 150.000 TND"] if kind=="invoice" else ["MED-A","MED-X","Prescription fictive pour demonstration"]
     for i,line in enumerate(lines): d.text((60,205+i*55),line,font=font(34),fill="#172b39")
     buf=io.BytesIO();im.save(buf,format="PNG");return buf.getvalue()
+
+def document_hints(text):
+    """Conservative suggestions from printed demo codes, never a clinical judgment."""
+    rows=[]
+    for code,qty,amount in re.findall(r"(?mi)^[ \t]*(MED-[A-Z0-9]+)[ \t]*[|][ \t]*(\d+)[ \t]*[|][ \t]*(\d+[.,]\d{3})[ \t]*TND\b",text):
+        rows.append({"code":code.upper(),"quantity":int(qty),"total_tnd":amount.replace(",",".")})
+    codes=sorted({c.upper() for c in re.findall(r"(?mi)^[ \t]*MEDICATION\s*:\s*(MED-[A-Z0-9]+)\b",text)})
+    durations=[{"code":code.upper(),"days":int(days)} for code,days in re.findall(r"(?mi)^[ \t]*(MED-[A-Z0-9]+)\s+(\d+)\s+jours\b",text)]
+    return {"invoice_items":rows,"prescription_codes":codes,"duration_hints":durations}

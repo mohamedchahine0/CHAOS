@@ -112,7 +112,7 @@ def generation_benchmark():
     # Bounded interactive preview. Full 20-case run is available through the CLI.
     return evaluate_generation(limit=1)
 
-from documents.ocr import recognize,suggestions,sample
+from documents.ocr import recognize,suggestions,sample,document_hints
 from rag.knowledge_graph import graph
 
 @app.get("/knowledge")
@@ -141,7 +141,9 @@ def ocr(file:UploadFile=File(...),language:str=Form("eng")):
         raise HTTPException(400,"Fichier vide ou supérieur à 8 Mo")
     try:
         result=recognize(data,Path(file.filename or "document").name,language)
-        result["suggestions"]=suggestions("\n".join(p["text"] for p in result["pages"]))
+        text="\n".join(p["text"] for p in result["pages"])
+        result["suggestions"]=suggestions(text)
+        result["document_hints"]=document_hints(text)
         return result
     except ImportError:
         raise HTTPException(503,"Installer requirements-ocr.txt")
