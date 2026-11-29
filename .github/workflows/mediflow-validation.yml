@@ -1,0 +1,43 @@
+name: MediFlow integration validation
+on:
+  push:
+    branches: [feature/nextjs-dashboard]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      neo4j:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: neo4j/ci-demo-only-password
+        ports:
+          - 7687:7687
+    env:
+      MEDIFLOW_NEO4J_PASSWORD: ci-demo-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - run: python -m pip install -r requirements-api.txt -r requirements-ocr.txt -r requirements-intelligence.txt
+      - run: python -m pytest -v
+      - name: Actual OCR and Neo4j smoke test
+        run: python scripts/ci_smoke.py
+      - name: Build frontend
+        working-directory: frontend
+        run: npm install && npm run build
+      - name: Upload measured smoke report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-smoke-report
+          path: ci_smoke_report.json
+          if-no-files-found: ignore
