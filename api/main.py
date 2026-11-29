@@ -2,6 +2,7 @@ from dataclasses import asdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
+import os
 from time import perf_counter
 from fastapi.responses import Response
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
@@ -24,6 +25,7 @@ class DemoRequest(BaseModel):
 class Query(BaseModel):
     question: str=Field(min_length=1,max_length=500)
     generate: bool=False
+    graph: bool=False
 
 class BatchRequest(BaseModel):
     claims: list[dict]=Field(min_length=1,max_length=1000)
@@ -31,7 +33,11 @@ class BatchRequest(BaseModel):
     use_rag: bool=True
 
 def output(claims,history,use_rag):
-    result=process_batch(claims,history,use_rag=use_rag)
+    processor=None
+    if os.environ.get("MEDIFLOW_LANGGRAPH")=="1":
+        from agents.workflow import process_graph
+        processor=process_graph
+    result=process_batch(claims,history,use_rag=use_rag,processor=processor)
     return {"results":[asdict(r) for r in result],"groups":group_exceptions(result)}
 
 @app.get("/health")
@@ -82,8 +88,13 @@ def pdf(claim_id:str=Form(...),history:str=Form("{}"),files:list[UploadFile]=Fil
 @app.post("/rag")
 def rag(body:Query):
     start=perf_counter()
-    answer,evidence,mode=answer_question(body.question,"POL-DEMO-01",body.generate)
-    return {"answer":answer,"evidence":[asdict(e) for e in evidence],"mode":mode,"latency_ms":round((perf_counter()-start)*1000,2)}
+    if body.graph:
+        from rag.graph_rag import ask
+        answer,evidence,mode,backend,engine,ids=ask(body.question,"POL-DEMO-01",body.generate)
+    else:
+        answer,evidence,mode=answer_question(body.question,"POL-DEMO-01",body.generate)
+        backend,engine,ids="hybrid","ollama_http" if body.generate else "none",[]
+    return {"answer":answer,"evidence":[asdict(e) for e in evidence],"mode":mode,"latency_ms":round((perf_counter()-start)*1000,2),"retrieval_backend":backend,"generation_engine":engine,"graph_clauses":ids}
 
 @app.get("/benchmark")
 def benchmark():
@@ -106,7 +117,13 @@ from rag.knowledge_graph import graph
 
 @app.get("/knowledge")
 def knowledge():
-    return graph()
+    if os.environ.get("MEDIFLOW_NEO4J_PASSWORD"):
+        try:
+            from rag.neo4j_store import read_graph
+            return read_graph()
+        except Exception:
+            return {**graph(),"backend":"python_fallback"}
+    return {**graph(),"backend":"python"}
 
 @app.get("/samples/{kind}")
 def sample_document(kind:str):

@@ -22,14 +22,16 @@ def ollama_chat(question, evidence):
     return json.loads(raw["message"]["content"])
 
 def answer_question(question, policy_id, generate=False):
-    evidence=retrieve(question,policy_id,k=2)
+    return answer_from_evidence(question,retrieve(question,policy_id,k=2),generate,ollama_chat)
+
+def answer_from_evidence(question,evidence,generate=False,generator=None):
     if not evidence:
         return "Aucune clause disponible pour ce contrat.",[], "no_evidence"
     extractive="\n".join(f"[{e.evidence_id}] {e.quote}" for e in evidence)
     if not generate:
         return extractive,evidence,"extractive"
     try:
-        result=ollama_chat(question,evidence)
+        result=(generator or ollama_chat)(question,evidence)
         answer=result["answer"]
         citations=result["citations"]
         allowed={e.evidence_id for e in evidence}

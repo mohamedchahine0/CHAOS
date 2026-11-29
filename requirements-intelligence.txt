@@ -1,0 +1,4 @@
+langchain-core>=0.3,<2
+langchain-ollama>=0.3,<2
+langgraph>=0.2,<2
+neo4j>=5.26,<7

@@ -79,8 +79,9 @@ def process_claim(claim: Claim, already_reimbursed: int | None = None, *, use_ra
     except Exception as error:
         return finish("HUMAN_REVIEW", ["PROCESSING_ERROR"], f"Traitement interrompu ({type(error).__name__}).")
 
-def process_batch(claims: list[Claim], history: dict[str, int] | None = None, *, use_rag=False) -> list[Result]:
+def process_batch(claims: list[Claim], history: dict[str, int] | None = None, *, use_rag=False, processor=None) -> list[Result]:
     """History keyed by member for the single demo policy/year. Proposals reserve capacity only in this batch."""
+    processor = processor or process_claim
     balances = dict(history or {})
     ids = Counter(c.claim_id for c in claims if c.claim_id)
     keys = Counter((c.provider_id, c.invoice_id) for c in claims if c.provider_id and c.invoice_id)
@@ -91,7 +92,7 @@ def process_batch(claims: list[Claim], history: dict[str, int] | None = None, *,
             results.append(Result(claim.claim_id, "HUMAN_REVIEW", exceptions=["DUPLICATE_IN_BATCH"],
                                   explanation="Identifiant ou facture répété(e) ; vérifier avant toute proposition."))
             continue
-        result = process_claim(claim, balances.get(claim.member_id), use_rag=use_rag)
+        result = processor(claim, balances.get(claim.member_id), use_rag=use_rag)
         if result.status == "READY_FOR_REVIEW" and result.proposed_millimes is not None:
             balances[claim.member_id] += result.proposed_millimes
         results.append(result)

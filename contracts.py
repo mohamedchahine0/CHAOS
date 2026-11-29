@@ -36,3 +36,6 @@ class Result:
     evidence: list[Evidence] = field(default_factory=list)
     explanation: str = ''
     latency_ms: float = 0.0
+
+    engine: str = 'python'
+    trace: list[str] = field(default_factory=list)

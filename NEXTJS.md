@@ -22,3 +22,6 @@ See FINAL_VALIDATION.md. The Performances page adds live mixed workload and retr
 
 ## Decision workstation and OCR
 See WORKSTATION.md. Original PDF demo remains available; scanner is optional and requires Tesseract.
+
+## LangGraph / LangChain / Neo4j
+See INTELLIGENCE.md for optional integrations and explicit fallback modes.
