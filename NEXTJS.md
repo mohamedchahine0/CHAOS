@@ -25,3 +25,6 @@ See WORKSTATION.md. Original PDF demo remains available; scanner is optional and
 
 ## LangGraph / LangChain / Neo4j
 See INTELLIGENCE.md for optional integrations and explicit fallback modes.
+
+## Stable demo launcher
+Use scripts/start-demo.ps1 -Build; see STABLE_DEMO.md. This is preferred to development mode for the jury.

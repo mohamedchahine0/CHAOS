@@ -9,3 +9,5 @@ data/demo_pdfs/
 node_modules/
 .next/
 .env.local
+
+demo-logs/
