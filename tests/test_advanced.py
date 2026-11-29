@@ -28,3 +28,8 @@ def test_fallback_not_measured_as_llm(monkeypatch):
     monkeypatch.setattr(adv,"answer_question",lambda *args:("Clause exacte",[],"extractive_fallback"))
     r=evaluate_generation(20)
     assert r["generated"]==0 and r["attempted"]==1 and r["bleu4"] is None
+
+def test_guardrail_rejections_do_not_stop_benchmark(monkeypatch):
+    monkeypatch.setattr(adv,"answer_question",lambda *args:("Clause exacte",[],"extractive_guardrail"))
+    r=evaluate_generation(20)
+    assert r["attempted"]==20 and r["guardrail_rejections"]==20 and r["generated"]==0

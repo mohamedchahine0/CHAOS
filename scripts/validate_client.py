@@ -44,7 +44,7 @@ def validate(root,base):
             check(name,(v["status"],v["proposed_millimes"])==(status,amount),{"status":v["status"],"amount_millimes":v["proposed_millimes"],"engine":v.get("engine"),"trace":v.get("trace"),"api_ms":round((perf_counter()-t)*1000,2)})
         r=c.post("/rag",json={"question":"Quel est le plafond annuel et MED-X est-il exclu ?","generate":True,"graph":True});r.raise_for_status()
         v=r.json()
-        check("Live Neo4j + LangChain generation",v.get("retrieval_backend")=="neo4j_hybrid" and v.get("generation_engine")=="langchain_ollama" and v.get("mode")=="generated_unverified" and {"C03","C04"}.issubset(set(v.get("graph_clauses",[]))),v)
+        check("Live Neo4j + LangChain generation",v.get("retrieval_backend")=="neo4j_hybrid" and v.get("generation_engine")=="langchain_ollama" and v.get("mode")=="generated_grounded" and {"C03","C04"}.issubset(set(v.get("graph_clauses",[]))),v)
     return report
 
 if __name__=="__main__":

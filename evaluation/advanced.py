@@ -50,7 +50,7 @@ def evaluate_generation(limit=20):
         start=perf_counter()
         answer,evidence,mode=answer_question(row["question"],"POL-DEMO-01",True)
         elapsed=(perf_counter()-start)*1000
-        generated=mode=="generated_unverified"
+        generated=mode in {"generated_grounded","generated_unverified"}
         content=answer.split("\nSources :",1)[0]
         sources=answer.split("\nSources :",1)[1] if "\nSources :" in answer else ""
         ids=set(re.findall(r"\[(C\d+)\]",sources)) if generated else set()
@@ -65,9 +65,9 @@ def evaluate_generation(limit=20):
         # Do not spend 20 timeouts on a server that is unavailable.
         if mode=="extractive_fallback" and len(details)==1:
             break
-    generated=[d for d in details if d["mode"]=="generated_unverified"]
+    generated=[d for d in details if d["mode"] in {"generated_grounded","generated_unverified"}]
     metrics={key:mean(d[key] for d in generated) if generated else None for key in ("bleu4","rouge_l","citation_precision","citation_recall")}
-    return dict(requested=len(rows),attempted=len(details),generated=len(generated),fallbacks=len(details)-len(generated),
+    return dict(requested=len(rows),attempted=len(details),generated=len(generated),fallbacks=len(details)-len(generated),guardrail_rejections=sum(d["mode"]=="extractive_guardrail" for d in details),grounded_generations=sum(d["mode"]=="generated_grounded" for d in details),
                 median_generation_latency_ms=median(d["latency_ms"] for d in generated) if generated else None,
                 **metrics,details=details)
 
