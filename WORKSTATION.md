@@ -1,0 +1,7 @@
+# MediFlow — decision workstation
+Optional OCR: install requirements-ocr.txt and Tesseract locally. On Windows:
+    winget install --id UB-Mannheim.TesseractOCR -e
+    .\.venv\Scripts\python.exe -m pip install -r requirements-ocr.txt
+Restart API. OCR auto-detects common Program Files path, or set MEDIFLOW_TESSERACT to executable path. French/Arabic language packs are optional and must be installed separately. English works for sample codes. Upload PNG specimens from Scanner OCR. Confirm fields against original; enter CLM-003, MED-A|1|120.000 and MED-X|1|30.000, prescription MED-A,MED-X, history 0. Expected proposal 96 TND, not a payment. With missing prescription, expect MISSING_DOCUMENTS; with history 450 expect 50 TND. OCR is actual text recognition, not universal automatic structured medical extraction or handwriting recognition. No actual patient documents in demo.
+Knowledge graph is a small in-memory representation of contract relations, not Neo4j and not used as retrieval engine. Existing BM25/vector/RRF stays authoritative for search, structured policy for financial decisions.
+Latency: /rag returns actual elapsed milliseconds; Qwen keep_alive=15m and shorter output budget. Compare warm/cold runs, report accuracy separately. No speedup claimed without measurements. OCR endpoint tests mock recognition; live specimen test required. Original text PDF flow stays unchanged. Human review remains session-only.

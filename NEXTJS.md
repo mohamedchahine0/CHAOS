@@ -19,3 +19,6 @@ See QWEN.md for Qwen2.5 via Ollama. Generation is optional; citations are valida
 
 ## Advanced evaluation
 See FINAL_VALIDATION.md. The Performances page adds live mixed workload and retriever comparisons, plus Qwen preview and full CLI report import.
+
+## Decision workstation and OCR
+See WORKSTATION.md. Original PDF demo remains available; scanner is optional and requires Tesseract.

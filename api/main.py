@@ -2,6 +2,8 @@ from dataclasses import asdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
+from time import perf_counter
+from fastapi.responses import Response
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from pydantic import BaseModel, Field, StrictInt
 from agents.orchestrator import process_batch, claim_from_dict, group_exceptions
@@ -79,8 +81,9 @@ def pdf(claim_id:str=Form(...),history:str=Form("{}"),files:list[UploadFile]=Fil
 
 @app.post("/rag")
 def rag(body:Query):
+    start=perf_counter()
     answer,evidence,mode=answer_question(body.question,"POL-DEMO-01",body.generate)
-    return {"answer":answer,"evidence":[asdict(e) for e in evidence],"mode":mode}
+    return {"answer":answer,"evidence":[asdict(e) for e in evidence],"mode":mode,"latency_ms":round((perf_counter()-start)*1000,2)}
 
 @app.get("/benchmark")
 def benchmark():
@@ -97,3 +100,33 @@ def advanced_benchmark():
 def generation_benchmark():
     # Bounded interactive preview. Full 20-case run is available through the CLI.
     return evaluate_generation(limit=1)
+
+from documents.ocr import recognize,suggestions,sample
+from rag.knowledge_graph import graph
+
+@app.get("/knowledge")
+def knowledge():
+    return graph()
+
+@app.get("/samples/{kind}")
+def sample_document(kind:str):
+    try:
+        return Response(sample(kind),media_type="image/png",headers={"Content-Disposition":f'attachment; filename="specimen-{kind}.png"'})
+    except ValueError:
+        raise HTTPException(404,"Spécimen inconnu")
+    except ImportError:
+        raise HTTPException(503,"Installer requirements-ocr.txt")
+
+@app.post("/ocr")
+def ocr(file:UploadFile=File(...),language:str=Form("eng")):
+    data=file.file.read(8_000_001)
+    if not data or len(data)>8_000_000:
+        raise HTTPException(400,"Fichier vide ou supérieur à 8 Mo")
+    try:
+        result=recognize(data,Path(file.filename or "document").name,language)
+        result["suggestions"]=suggestions("\n".join(p["text"] for p in result["pages"]))
+        return result
+    except ImportError:
+        raise HTTPException(503,"Installer requirements-ocr.txt")
+    except Exception as exc:
+        raise HTTPException(400,"Lecture impossible : "+type(exc).__name__+". Vérifier Tesseract, langue et format.")
