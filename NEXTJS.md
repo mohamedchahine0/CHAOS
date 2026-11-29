@@ -28,3 +28,6 @@ See INTELLIGENCE.md for optional integrations and explicit fallback modes.
 
 ## Stable demo launcher
 Use scripts/start-demo.ps1 -Build; see STABLE_DEMO.md. This is preferred to development mode for the jury.
+
+## Full dossier workspace
+Node.js Next.js route handler is now the explicit backend-for-frontend, replacing rewrites. Python FastAPI remains the AI service; SQLite stores complete synthetic dossiers and append-only reviews. Download the four-page labeled PDF or raster PDF from Dossier complet, analyze, compare extracted pages, enter verified history (0 in the demo), confirm, then save a review. Expected 96 TND. Unknown or conflicting pages route to human review. Only synthetic labeled one-page-per-piece documents supported; uploaded contract is not the authoritative rules. No authentication or production data controls. Original review tab remains session-only; persistent reviews are in Dossier complet. Rebuild using stable supervisor after pulling.

@@ -149,3 +149,6 @@ def ocr(file:UploadFile=File(...),language:str=Form("eng")):
         raise HTTPException(503,"Installer requirements-ocr.txt")
     except Exception as exc:
         raise HTTPException(400,"Lecture impossible : "+type(exc).__name__+". Vérifier Tesseract, langue et format.")
+
+from api.dossier_routes import router as dossier_router
+app.include_router(dossier_router)

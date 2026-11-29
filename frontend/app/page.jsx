@@ -1,11 +1,12 @@
 "use client";
 import {useState} from "react";
 import Advanced from "./Advanced";
+import DossierDesk from "./DossierDesk";
 import {DecisionDesk,ScanDesk,KnowledgeDesk} from "./Workstation";
 
 const money=n=>n==null?"—":(n/1000).toLocaleString("fr-TN",{minimumFractionDigits:3,maximumFractionDigits:3})+" TND";
 const statusLabel={READY_FOR_REVIEW:"Prêt à vérifier",MISSING_DOCUMENTS:"Pièce manquante",HUMAN_REVIEW:"Revue humaine"};
-const nav=[["overview","▦","Vue d'ensemble"],["intake","▤","Documents"],["decision","◈","Aide à la décision"],["scan","▧","Scanner OCR"],["knowledge","⌘","Knowledge Graph"],["review","◎","Revue humaine"],["rag","✧","Assistant RAG"],["benchmark","↗","Performances"]];
+const nav=[["overview","▦","Vue d'ensemble"],["dossier","▤","Dossier complet"],["intake","▧","Lots"],["decision","◈","Aide à la décision"],["scan","▧","Scanner OCR"],["knowledge","⌘","Knowledge Graph"],["review","◎","Revue humaine"],["rag","✧","Assistant RAG"],["benchmark","↗","Performances"]];
 async function request(path,options={}){
   const response=await fetch("/api/"+path,options);
   const data=await response.json().catch(()=>({}));
@@ -26,20 +27,21 @@ export default function Dashboard(){
  function upload(){return run(async()=>{const form=new FormData();form.append("claim_id",claimId);form.append("history",uploadHistory);for(const f of files)form.append("files",f);accept(await request("pdf",{method:"POST",body:form}))})}
  function batch(){return run(async()=>{const claims=JSON.parse(await jsonFile.text());accept(await post("batch",{claims,history:JSON.parse(uploadHistory),use_rag:rag}))})}
  return <div className="shell">
-  <aside><div className="brand"><span className="logo">M+</span><div>MediFlow <b>AI</b><small>CLAIMS INTELLIGENCE</small></div></div>
-  <div className="workspace">ESPACE OPÉRATIONNEL</div>
+  <div className="topbar"><div className="topline"><div className="brand"><span className="logo">M+</span><div>MediFlow <b>AI</b><small>CLAIMS INTELLIGENCE</small></div></div>
+  <div className="topstatus"><span className="dot"/> Espace assurance · local</div></div><nav className="topnav" aria-label="Navigation principale">
   {nav.map(([id,icon,label])=><button key={id} className={"nav "+(page===id?"active":"")} onClick={()=>{setPage(id);setError("")}}><span>{icon}</span>{label}</button>)}
-  <div className="sidebottom"><span className="dot"/> Prototype synthétique<br/><small>Human-in-the-loop · v1.0</small></div></aside>
+  </nav></div>
   <main><header><div><div className="eyebrow">ASSURANCE SANTÉ / CENTRE DE CONTRÔLE</div><h1>{nav.find(n=>n[0]===page)[2]}</h1></div><span className="tag">● ENVIRONNEMENT DÉMO</span></header>
   <div className="notice">Données fictives uniquement. Les remboursements proposés nécessitent une validation humaine.</div>
   {error&&<div role="alert" className="error">{error}</div>}
   {page==="overview"&&<>
-   <section className="hero"><div><div className="eyebrow">INTELLIGENCE DOCUMENTAIRE</div><h2>Moins de contrôles.<br/>Plus de jugement.</h2><p>Automatisez les contrôles répétitifs, concentrez votre expertise sur les exceptions.</p></div><button disabled={busy} className="primary" onClick={()=>demo()}>{busy?"Traitement…":"▶ Lancer la démo PDF"}</button></section>
+   <section className="hero"><div><div className="eyebrow">INTELLIGENCE DOCUMENTAIRE</div><h2>Moins de contrôles.<br/>Plus de jugement.</h2><p>Automatisez les contrôles répétitifs, concentrez votre expertise sur les exceptions.</p></div><div className="hero-art" aria-hidden="true"><div className="orb"></div><div className="orbit orbit-a"></div><div className="orbit orbit-b"></div><div className="floating-paper paper-back"><i/><i/><i/></div><div className="floating-paper paper-front"><b>MF</b><i/><i/><i/><span>✓</span></div></div><div className="hero-actions"><button className="primary" onClick={()=>setPage("dossier")}>Déposer un dossier complet →</button><button disabled={busy} onClick={()=>demo()}>{busy?"Traitement…":"Lancer la démo rapide"}</button></div></section>
    <div className="metrics">{[["Dossiers",results.length,"Lot actuel"],["Prêts à vérifier",ready.length,"Propositions motivées"],["Exceptions",results.length-ready.length,"À traiter"],["Montant proposé",money(total),"Sans paiement"]].map(([label,value,sub])=><article className="metric" key={label}><small>{label}</small><strong>{value}</strong><span>{sub}</span></article>)}</div>
    <DecisionDesk results={results} groups={data.groups} onReview={i=>{setSelected(i);setDecision("À examiner");setNote("");setPage("review")}}/><section className="panel"><div className="panelhead"><div><h2>File de traitement</h2><p>Résultats réels du moteur Python.</p></div><button disabled={!results.length} onClick={()=>download(results,"mediflow-results.json")}>Exporter ↓</button></div>
    {results.length?<div className="scroll"><table><thead><tr><th>Dossier</th><th>Statut</th><th>Proposition</th><th>Latence</th><th></th></tr></thead><tbody>{results.map((r,i)=><tr key={i}><td><b>{r.claim_id}</b></td><td><span className={"pill "+(r.status==="READY_FOR_REVIEW"?"good":"warn")}>{statusLabel[r.status]||r.status}</span></td><td>{money(r.proposed_millimes)}</td><td>{r.latency_ms.toFixed(2)} ms</td><td><button onClick={()=>{setSelected(i);setDecision("À examiner");setNote("");setPage("review")}}>Examiner →</button></td></tr>)}</tbody></table></div>:<p className="empty">Aucun dossier chargé. Lancez la démonstration pour afficher les résultats.</p>}</section>
    <section className="panel"><h2>Exceptions regroupées</h2>{Object.entries(data.groups).length?Object.entries(data.groups).map(([reason,ids])=><div key={reason} className="group"><span className="pill warn">{reason}</span><span>{ids.join(", ")}</span><b>{ids.length}</b></div>):<p className="muted">Aucune exception affichée.</p>}</section>
   </>}
+  {page==="dossier"&&<DossierDesk onResult={accept}/>}
   {page==="decision"&&<DecisionDesk results={results} groups={data.groups} onReview={i=>{setSelected(i);setDecision("À examiner");setNote("");setPage("review")}}/>}
   {page==="scan"&&<ScanDesk onResult={accept}/>}
   {page==="knowledge"&&<KnowledgeDesk/>}
